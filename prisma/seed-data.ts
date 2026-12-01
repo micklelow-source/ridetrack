@@ -146,12 +146,14 @@ export const parks: SeedPark[] = [
       { slug: "expedition-everest", name: "Expedition Everest", type: "ROLLER_COASTER", manufacturer: "Vekoma", opened: 2006 },
       { slug: "kilimanjaro-safaris", name: "Kilimanjaro Safaris", type: "OTHER", opened: 1998 },
       { slug: "navi-river-journey", name: "Na'vi River Journey", type: "DARK_RIDE", opened: 2017 },
-      { slug: "dinosaur", name: "DINOSAUR", type: "DARK_RIDE", opened: 1998 },
       { slug: "kali-river-rapids", name: "Kali River Rapids", type: "WATER_RIDE", opened: 1999 },
       { slug: "its-tough-to-be-a-bug", name: "It's Tough to be a Bug!", type: "SHOW", opened: 1998 },
       { slug: "festival-of-the-lion-king", name: "Festival of the Lion King", type: "SHOW", opened: 1998 },
       { slug: "finding-nemo-big-blue-and-beyond", name: "Finding Nemo: The Big Blue... and Beyond!", type: "SHOW", opened: 2017 },
       { slug: "wildlife-express-train", name: "Wildlife Express Train", type: "TRANSPORT", opened: 1998 },
+      { slug: "indiana-jones-and-the-myth-of-the-jade-serpent", name: "Indiana Jones and the Myth of the Jade Serpent", type: "DARK_RIDE", opened: 2027 },
+      { slug: "antonios-fiesta-de-encanto", name: "Antonio's Fiesta de Encanto", type: "DARK_RIDE", opened: 2027 },
+      { slug: "el-carrusel-de-los-animalitos", name: "El Carrusel de los Animalitos", type: "FLAT_RIDE", opened: 2027 },
     ],
   },
   {
@@ -246,6 +248,7 @@ export const parks: SeedPark[] = [
       { slug: "fievels-playland", name: "Fievel's Playland", type: "KIDDIE", opened: 1990 },
       { slug: "woody-woodpeckers-nuthouse-coaster", name: "Woody Woodpecker's Nuthouse Coaster", type: "ROLLER_COASTER", opened: 1999 },
       { slug: "trolls-trollercoaster", name: "Trolls Trollercoaster", type: "ROLLER_COASTER" },
+      { slug: "fast-and-furious-hollywood-drift", name: "Fast & Furious: Hollywood Drift", type: "ROLLER_COASTER", opened: 2027 },
     ],
   },
   {
@@ -434,6 +437,7 @@ export const parks: SeedPark[] = [
       { slug: "tumble-drum", name: "Tumble Drum", type: "FLAT_RIDE" },
       { slug: "yosemite-sam-sierra-falls", name: "Yosemite Sam Sierra Falls", type: "FLAT_RIDE" },
       { slug: "z-force", name: "Z-Force", type: "FLAT_RIDE" },
+      { slug: "thrill-glider", name: "Thrill Glider", type: "ROLLER_COASTER", opened: 2027 },
     ],
   },
   {
@@ -468,6 +472,7 @@ export const parks: SeedPark[] = [
       { slug: "sky-zooma", name: "Sky Zooma", type: "FLAT_RIDE" },
       { slug: "storm-chaser", name: "Storm Chaser", type: "FLAT_RIDE" },
       { slug: "tree-top-hopper", name: "Tree Top Hopper", type: "FLAT_RIDE" },
+      { slug: "bakunawa", name: "Bakunawa", type: "ROLLER_COASTER", opened: 2027 },
     ],
   },
   {
@@ -555,6 +560,7 @@ export const parks: SeedPark[] = [
       { slug: "pirates-of-the-deep-sea", name: "Pirates of the Deep Sea", type: "DARK_RIDE" },
       { slug: "spinsanity", name: "Spinsanity", type: "FLAT_RIDE" },
       { slug: "waverunner", name: "Waverunner", type: "FLAT_RIDE" },
+      { slug: "werewolf-gorge", name: "Werewolf Gorge", type: "ROLLER_COASTER", opened: 2027 },
     ],
   },
   {
@@ -643,6 +649,7 @@ export const parks: SeedPark[] = [
       { slug: "lady-bugs", name: "Lady Bugs", type: "FLAT_RIDE", opened: 2015 },
       { slug: "red-baron", name: "Red Baron", type: "OTHER", opened: 2015 },
       { slug: "tots-livery", name: "Tot's Livery", type: "FLAT_RIDE", opened: 2015 },
+      { slug: "sky-hawk", name: "Sky Hawk", type: "ROLLER_COASTER", opened: 2027 },
     ],
   },
   {
@@ -1183,6 +1190,7 @@ export const parks: SeedPark[] = [
       { slug: "cobras-curse", name: "Cobra's Curse", type: "ROLLER_COASTER" },
       { slug: "phoenix-rising", name: "Phoenix Rising", type: "ROLLER_COASTER" },
       { slug: "tigris", name: "Tigris", type: "ROLLER_COASTER" },
+      { slug: "simbi-rush", name: "Simbi Rush", type: "ROLLER_COASTER", opened: 2027 },
     ],
   },
   {
@@ -1424,6 +1432,7 @@ export const parks: SeedPark[] = [
       { slug: "mchaffies-homestead-front-porch", name: "McHaffie's Homestead Front Porch", type: "SHOW" },
       { slug: "the-boatworks-theater", name: "The Boatworks Theater", type: "SHOW" },
       { slug: "pickin-shed", name: "Pickin' Shed", type: "SHOW" },
+      { slug: "miners-mountain-express", name: "Miner’s Mountain Express", type: "ROLLER_COASTER", opened: 2027 },
     ],
   },
   {
@@ -1627,6 +1636,7 @@ export const parks: SeedPark[] = [
       { slug: "wildebeest", name: "Wildebeest", type: "WATER_RIDE" },
       { slug: "zinga", name: "Zinga", type: "WATER_RIDE" },
       { slug: "zoombabwe", name: "ZOOMbabwe", type: "WATER_RIDE" },
+      { slug: "cannonball", name: "Cannonball!", type: "ROLLER_COASTER", opened: 2027 },
     ],
   },
   {
@@ -1750,6 +1760,7 @@ export const parks: SeedPark[] = [
       { slug: "serpentine-slides", name: "Serpentine Slides", type: "WATER_RIDE" },
       { slug: "speed-slides", name: "Speed Slides", type: "WATER_RIDE" },
       { slug: "the-outrigger", name: "The Outrigger", type: "WATER_RIDE" },
+      { slug: "j3-grand-prix", name: "J3 Grand Prix", type: "ROLLER_COASTER", opened: 2027 },
     ],
   },
   {
@@ -1880,6 +1891,7 @@ export const parks: SeedPark[] = [
       { slug: "antique-carousel-canobie", name: "Antique Carousel", type: "FLAT_RIDE" },
       { slug: "antique-cars-canobie", name: "Antique Cars", type: "TRANSPORT" },
       { slug: "dragon", name: "Dragon", type: "ROLLER_COASTER" },
+      { slug: "red-fox-run", name: "Red Fox Run", type: "ROLLER_COASTER", opened: 2027 },
     ],
   },
   {
@@ -2061,6 +2073,7 @@ export const parks: SeedPark[] = [
       { slug: "whacky-shack", name: "Whacky Shack", type: "DARK_RIDE", opened: 1970 },
       { slug: "pirates-cove-waldameer", name: "Pirate's Cove", type: "DARK_RIDE" },
       { slug: "waldameer-carousel", name: "Carousel", type: "FLAT_RIDE" },
+      { slug: "eagles-pursuit", name: "Eagle's Pursuit", type: "ROLLER_COASTER", opened: 2027 },
     ],
   },
   {
@@ -2366,6 +2379,7 @@ export const parks: SeedPark[] = [
       { slug: "tornado", name: "Tornado", type: "OTHER", manufacturer: "ProSlide Technology", opened: 2005 },
       { slug: "wave-runner", name: "Wave Runner", type: "OTHER", manufacturer: "ProSlide Technology", opened: 2014 },
       { slug: "wikiwiki-wai", name: "Wikiwiki Wai", type: "WATER_RIDE", manufacturer: "ProSlide Technology", opened: 2014 },
+      { slug: "midnight-showdown", name: "Midnight Showdown", type: "ROLLER_COASTER", opened: 2027 },
     ],
   },
   {
@@ -2725,6 +2739,7 @@ export const parks: SeedPark[] = [
       { slug: "inferno-family-kingdom", name: "Inferno", type: "FLAT_RIDE", opened: 2026 },
       { slug: "kraken-family-kingdom", name: "Kraken", type: "FLAT_RIDE", opened: 2026 },
       { slug: "colossus-family-kingdom", name: "Colossus", type: "FLAT_RIDE", opened: 2026 },
+      { slug: "dark-tides", name: "Dark Tides", type: "ROLLER_COASTER", opened: 2027 },
     ],
   },
   {
@@ -4023,13 +4038,15 @@ export const parks: SeedPark[] = [
   },
   {
     slug: "mattel-adventure-park",
-    name: "Mattel Adventure Park",
+    name: "Mattel City",
     chain: "INDEPENDENT",
     city: "Glendale",
     state: "AZ",
     foundedYear: 2026,
-    description: "Announced Hot Wheels, Barbie and Thomas & Friends attractions have not opened yet; no rides are operating.",
+    description: "Mattel-themed park at VAI Resort in Glendale, AZ, renamed from Mattel Adventure Park in November 2026 and expanding from 9 to 14 acres. Still unopened after repeated delays since its original 2022 target, with no announced opening date; its two Hot Wheels coasters are listed here with their announced 2027 year.",
     rides: [
+      { slug: "hot-wheels-boneshaker-the-ultimate-ride", name: "Hot Wheels Boneshaker: The Ultimate Ride", type: "ROLLER_COASTER", opened: 2027 },
+      { slug: "hot-wheels-twin-mill-racer", name: "Hot Wheels Twin Mill Racer", type: "ROLLER_COASTER", opened: 2027 },
     ],
   },
   {
@@ -4307,6 +4324,7 @@ export const parks: SeedPark[] = [
     rides: [
       { slug: "cannon-ball", name: "Cannon Ball", type: "ROLLER_COASTER", opened: 1967 },
       { slug: "wacky-worm", name: "Wacky Worm", type: "KIDDIE", opened: 1991 },
+      { slug: "lookout-mountain-safari", name: "Lookout Mountain Safari", type: "ROLLER_COASTER", opened: 2027 },
     ],
   },
   {
@@ -4717,6 +4735,7 @@ export const parks: SeedPark[] = [
     description: "Amusement park in Panama City Beach, FL. 1 operating roller coaster cataloged by the Roller Coaster Database; other flat and family rides are not yet listed here.",
     rides: [
       { slug: "spinning-coaster", name: "Spinning Coaster", type: "ROLLER_COASTER", opened: 2020 },
+      { slug: "loop-coaster", name: "Loop Coaster", type: "ROLLER_COASTER", opened: 2027 },
     ],
   },
   {
@@ -4863,6 +4882,7 @@ export const parks: SeedPark[] = [
       { slug: "lokolo", name: "Lokolo", type: "ROLLER_COASTER", opened: 2022 },
       { slug: "matugani", name: "Matugani", type: "ROLLER_COASTER", opened: 2023 },
       { slug: "nopuko-air-coaster", name: "Nopuko Air Coaster", type: "ROLLER_COASTER", opened: 2022 },
+      { slug: "forbidden-lair", name: "Forbidden Lair", type: "ROLLER_COASTER", opened: 2027 },
     ],
   },
   {
@@ -5641,6 +5661,8 @@ export const parks: SeedPark[] = [
     foundedYear: 2026,
     description: "Resort and amusement park under construction at Lake of the Ozarks; opening pushed to the 2027 season.",
     rides: [
+      { slug: "dragon-run", name: "Dragon Run", type: "ROLLER_COASTER", opened: 2027 },
+      { slug: "shootout", name: "Shootout", type: "ROLLER_COASTER", opened: 2027 },
     ],
   },
   {
@@ -6551,6 +6573,7 @@ export const parks: SeedPark[] = [
     description: "Amusement park in Alliance, OH. 1 operating roller coaster cataloged by the Roller Coaster Database; other flat and family rides are not yet listed here.",
     rides: [
       { slug: "serial-serpent", name: "Serial Serpent", type: "ROLLER_COASTER", opened: 2021 },
+      { slug: "time-warp", name: "Time Warp", type: "ROLLER_COASTER", opened: 2027 },
     ],
   },
   {
@@ -6719,6 +6742,7 @@ export const parks: SeedPark[] = [
     foundedYear: 2023,
     description: "Amusement park in Mercer, PA. No roller coasters are cataloged by the Roller Coaster Database for this park; any flat or family rides it operates are not yet listed here.",
     rides: [
+      { slug: "lilleaper", name: "Lil'Leaper", type: "ROLLER_COASTER", opened: 2027 },
     ],
   },
   {
@@ -7274,6 +7298,20 @@ export const parks: SeedPark[] = [
     description: "Amusement park in San Antonio, TX. 1 operating roller coaster cataloged by the Roller Coaster Database; other flat and family rides are not yet listed here.",
     rides: [
       { slug: "crazy-8", name: "Crazy 8", type: "ROLLER_COASTER", opened: 2021 },
+    ],
+  },
+  {
+    slug: "adventureland-ny",
+    name: "Adventureland",
+    chain: "INDEPENDENT",
+    city: "Farmingdale",
+    state: "NY",
+    description: "Long Island amusement park in Farmingdale, NY. Its operating roller coasters are cataloged by the Roller Coaster Database, with Tigers Den announced for 2027; other flat and family rides are not yet listed here.",
+    rides: [
+      { slug: "fireball", name: "Fireball", type: "ROLLER_COASTER", opened: 2022 },
+      { slug: "rattlesnake-coaster", name: "Rattlesnake Coaster", type: "ROLLER_COASTER", opened: 2000 },
+      { slug: "turbulence", name: "Turbulence", type: "ROLLER_COASTER", opened: 2015 },
+      { slug: "tigers-den", name: "Tigers Den", type: "ROLLER_COASTER", opened: 2027 },
     ],
   },
 ];

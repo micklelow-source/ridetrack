@@ -25,6 +25,12 @@ const RIDE_TYPE_LABELS: Record<string, string> = {
 // Ride types grouped for the filter control. "Roller coasters" and
 // "Kiddie rides" get their own entries; everything else is browsable
 // individually or lumped under "Other rides".
+// A ride announced for a future year has not opened yet, so "opened 2027"
+// would be a lie on a tracker whose whole point is what you have ridden.
+function openedLabel(year: number) {
+  return year > new Date().getFullYear() ? `opening ${year}` : `opened ${year}`;
+}
+
 const TYPE_FILTERS: { value: string; label: string; types: string[] }[] = [
   { value: "all", label: "All ride types", types: [] },
   { value: "ROLLER_COASTER", label: "Roller coasters", types: ["ROLLER_COASTER"] },
@@ -306,7 +312,7 @@ export default async function ParkDetailPage({
                     <div className="text-xs text-black/50 dark:text-white/50">
                       {RIDE_TYPE_LABELS[ride.type]}
                       {ride.manufacturer ? ` · ${ride.manufacturer}` : ""}
-                      {ride.opened ? ` · opened ${ride.opened}` : ""}
+                      {ride.opened ? ` · ${openedLabel(ride.opened)}` : ""}
                     </div>
                   </div>
                 </div>

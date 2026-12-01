@@ -260,7 +260,9 @@ const CHAIN_COLORS = {
   DISNEY: '#5b8def', UNIVERSAL: '#7c5cff', SIX_FLAGS: '#ff5d5d', CEDAR_FAIR: '#ffb020',
   SEAWORLD: '#2fb5d2', HERSCHEND: '#e8785a', INDEPENDENT: '#4ade80', OTHER: '#a79fc2',
 };
-const RIDE_TYPE_LABELS = {
+// Rides announced for a future year have not opened yet.
+  const openedLabel = (y) => (y > new Date().getFullYear() ? 'opening ' : 'opened ') + y;
+  const RIDE_TYPE_LABELS = {
   ROLLER_COASTER: 'Roller Coaster', DARK_RIDE: 'Dark Ride', WATER_RIDE: 'Water Ride', FLAT_RIDE: 'Flat Ride',
   KIDDIE: 'Kiddie', TRANSPORT: 'Transport', SHOW: 'Show', OTHER: 'Other',
 };
@@ -745,7 +747,7 @@ function renderParkDetail(slug, acc) {
           <div class="ride-thumb">${rideThumbSvg(ride.type, ride.slug)}</div>
           <div class="ride-info">
             <div class="rname">${esc(ride.name)}${st.favorite ? ' ⭐' : ''}</div>
-            <div class="rmeta">${RIDE_TYPE_LABELS[ride.type]}${ride.manufacturer ? ' · '+esc(ride.manufacturer) : ''}${ride.opened ? ' · opened '+ride.opened : ''}</div>
+            <div class="rmeta">${RIDE_TYPE_LABELS[ride.type]}${ride.manufacturer ? ' · '+esc(ride.manufacturer) : ''}${ride.opened ? ' · '+openedLabel(ride.opened) : ''}</div>
           </div>
           ${acc ? `<div class="ride-actions">
             <button class="pill ridden-btn ${st.status==='RIDDEN'?'on-ridden':''}">✅ Ridden</button>

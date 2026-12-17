@@ -97,7 +97,7 @@ The [Hobby plan](https://vercel.com/pricing) is free for personal, non-commercia
 
    Auth.js trusts the host automatically on Vercel, so `AUTH_URL` is not
    required — but setting it to your stable domain (e.g.
-   `https://ridetrack.vercel.app`) is worth doing anyway: it pins the OAuth
+   `https://ridetrack-bice.vercel.app`) is worth doing anyway: it pins the OAuth
    callback to that host, so signing in from a per-deployment URL still
    produces a redirect URI Google recognises.
 4. **Apply the schema and seed** from your own machine, pointing at the

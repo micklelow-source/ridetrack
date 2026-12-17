@@ -95,7 +95,11 @@ The [Hobby plan](https://vercel.com/pricing) is free for personal, non-commercia
 
    The build itself does not need these — `prisma generate` runs fine without them, so a deploy will go green before they are set. The app only fails at *runtime*, so a successful build is not evidence the variables are right.
 
-   You do not need `AUTH_URL` or `NEXTAUTH_URL`: Auth.js trusts the host automatically on Vercel.
+   Auth.js trusts the host automatically on Vercel, so `AUTH_URL` is not
+   required — but setting it to your stable domain (e.g.
+   `https://ridetrack.vercel.app`) is worth doing anyway: it pins the OAuth
+   callback to that host, so signing in from a per-deployment URL still
+   produces a redirect URI Google recognises.
 4. **Apply the schema and seed** from your own machine, pointing at the
    **direct** URL for both (migrations cannot run through a pooler):
    ```bash
@@ -122,7 +126,8 @@ Deploys happen automatically on every push to `main`.
 | `UntrustedHost` and a 500 on sign-in | Serving a production build off Vercel without `AUTH_TRUST_HOST=true`. |
 | Sign-in bounces back with "not configured correctly" | `AUTH_GOOGLE_ID` / `AUTH_GOOGLE_SECRET` / `AUTH_SECRET` missing, or the deployment was not redeployed after adding them. |
 | Google says "Missing required parameter: client_id" | `AUTH_GOOGLE_ID` is empty in the running deployment. |
-| `redirect_uri_mismatch` on sign-in | The exact callback URL is not in the Google client's authorized redirect URIs. |
+| `redirect_uri_mismatch` on sign-in | The exact callback URL is not in the Google client's authorized redirect URIs. Google's error page prints the URI it actually received — compare it character for character. |
+| `redirect_uri_mismatch` only when opened from the Vercel dashboard | Each deployment also gets a per-deployment URL (`ridetrack-<hash>-<scope>.vercel.app`), and the hash changes every deploy, so it can never be registered. Sign in from the stable domain, and set `AUTH_URL` to it so the callback is pinned regardless of the host visited. |
 | `The table "public.Park" does not exist` | `db:deploy` has not been run against this database. |
 | Parks list renders empty | Schema applied but the seed did not run. |
 | `Environment variable not found: DATABASE_URL` when seeding | The Prisma client was generated before `.env` existed. `prisma/seed.ts` now loads `.env` itself; if you hit this elsewhere, re-run `npx prisma generate`. |

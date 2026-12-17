@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "prisma generate && next build",
+    "build": "prisma generate && tsx scripts/deploy-db.ts && next build",
     "build:site": "tsx scripts/build-site.ts",
     "start": "next start",
     "lint": "eslint",
@@ -13,7 +13,8 @@
     "db:studio": "prisma studio",
     "postinstall": "prisma generate",
     "db:deploy": "prisma migrate deploy",
-    "db:setup": "prisma migrate deploy && tsx prisma/seed.ts"
+    "db:setup": "prisma migrate deploy && tsx prisma/seed.ts",
+    "db:deploy-build": "tsx scripts/deploy-db.ts"
   },
   "prisma": {
     "seed": "tsx prisma/seed.ts"

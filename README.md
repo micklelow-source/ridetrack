@@ -104,6 +104,13 @@ The [Hobby plan](https://vercel.com/pricing) is free for personal, non-commercia
    ```
    `db:setup` runs `migrate deploy` and then the seed. It should end with
    `Seeded 417 parks and 2660 rides.`
+   The build runs `scripts/deploy-db.ts`, which applies migrations and seeds
+   the park dataset — but **only** when `VERCEL_ENV=production`, so preview
+   deployments and local builds never write to the production database. That
+   means step 4 is optional: a production deploy brings the database up to
+   date on its own. It needs both `DATABASE_URL` and `DIRECT_URL`, and fails
+   the build if either is missing rather than shipping an app that cannot
+   reach its database. Force it anywhere else with `SEED_ON_BUILD=true`.
 5. **Add the redirect URI** `https://<your-project>.vercel.app/api/auth/callback/google` to your Google OAuth client, or sign-in fails with `redirect_uri_mismatch`. Add the `https://` production URL exactly — no trailing slash, and Google will not accept a wildcard. Preview deployments get a different hostname each time, so sign-in only works on preview URLs you add explicitly.
 
 Deploys happen automatically on every push to `main`.

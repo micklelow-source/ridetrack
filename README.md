@@ -90,6 +90,9 @@ The [Hobby plan](https://vercel.com/pricing) is free for personal, non-commercia
    | `AUTH_GOOGLE_ID` | Google OAuth client ID |
    | `AUTH_GOOGLE_SECRET` | Google OAuth client secret |
 
+   `AUTH_TRUST_HOST` is not needed on Vercel, which Auth.js recognises. Set it
+   to `true` when serving a production build anywhere else.
+
    The build itself does not need these — `prisma generate` runs fine without them, so a deploy will go green before they are set. The app only fails at *runtime*, so a successful build is not evidence the variables are right.
 
    You do not need `AUTH_URL` or `NEXTAUTH_URL`: Auth.js trusts the host automatically on Vercel.
@@ -109,6 +112,9 @@ Deploys happen automatically on every push to `main`.
 
 | Symptom | Cause |
 | --- | --- |
+| `UntrustedHost` and a 500 on sign-in | Serving a production build off Vercel without `AUTH_TRUST_HOST=true`. |
+| Sign-in bounces back with "not configured correctly" | `AUTH_GOOGLE_ID` / `AUTH_GOOGLE_SECRET` / `AUTH_SECRET` missing, or the deployment was not redeployed after adding them. |
+| Google says "Missing required parameter: client_id" | `AUTH_GOOGLE_ID` is empty in the running deployment. |
 | `redirect_uri_mismatch` on sign-in | The exact callback URL is not in the Google client's authorized redirect URIs. |
 | `The table "public.Park" does not exist` | `db:deploy` has not been run against this database. |
 | Parks list renders empty | Schema applied but the seed did not run. |

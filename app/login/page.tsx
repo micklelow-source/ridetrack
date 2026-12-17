@@ -1,11 +1,49 @@
 import { redirect } from "next/navigation";
 import { auth, signIn } from "@/auth";
 
-export default async function LoginPage() {
+// Auth.js bounces failures back to the configured sign-in page as
+// /login?error=<code>. Without this the page looked identical to a fresh
+// visit, so a misconfigured Google client was indistinguishable from the
+// user simply not having clicked yet.
+const ERRORS: Record<string, { title: string; detail: string }> = {
+  Configuration: {
+    title: "Sign-in is not configured correctly",
+    detail:
+      "The server is missing or rejecting its Google credentials. Check that AUTH_GOOGLE_ID, AUTH_GOOGLE_SECRET and AUTH_SECRET are all set for this environment, and that the deployment was restarted after they were added.",
+  },
+  AccessDenied: {
+    title: "Access denied",
+    detail:
+      "Google did not allow this sign-in. If the OAuth consent screen is still in Testing mode, the account has to be listed under Test users.",
+  },
+  Verification: {
+    title: "That sign-in link has expired",
+    detail: "Request a new one and try again.",
+  },
+  OAuthAccountNotLinked: {
+    title: "That email is already registered",
+    detail:
+      "An account with this email address already exists through a different sign-in method.",
+  },
+};
+
+export default async function LoginPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ error?: string }>;
+}) {
   const session = await auth();
   if (session?.user) {
     redirect("/profile");
   }
+
+  const { error } = await searchParams;
+  const problem = error
+    ? ERRORS[error] ?? {
+        title: "Sign-in failed",
+        detail: `Google returned an unexpected error (${error}). Please try again.`,
+      }
+    : null;
 
   return (
     <div className="mx-auto flex max-w-sm flex-col items-center gap-6 py-16 text-center">
@@ -14,6 +52,20 @@ export default async function LoginPage() {
         Connect your Google account to track rides, check in at parks, and
         share your status with family and friends.
       </p>
+
+      {problem && (
+        <div
+          role="alert"
+          className="w-full rounded-md border border-red-500/30 bg-red-500/10 p-3 text-left"
+        >
+          <p className="text-sm font-semibold text-red-700 dark:text-red-300">
+            {problem.title}
+          </p>
+          <p className="mt-1 text-xs text-red-700/80 dark:text-red-300/80">
+            {problem.detail}
+          </p>
+        </div>
+      )}
       <form
         action={async () => {
           "use server";
